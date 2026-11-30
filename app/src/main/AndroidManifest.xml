@@ -53,6 +53,7 @@
         <package android:name="io.github.yyan115.opentune" />
         <package android:name="com.msob7y.namida" />
         <package android:name="moe.rukamori.archivetune" />
+        <package android:name="com.audiophile.player" />
     </queries>
 
     <application

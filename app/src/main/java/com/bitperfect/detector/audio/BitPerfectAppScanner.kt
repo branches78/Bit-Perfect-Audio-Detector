@@ -105,6 +105,7 @@ class BitPerfectAppScanner(private val context: Context) {
             BitPerfectApp("OpenTune", "io.github.yyan115.opentune", website = "https://github.com/yyan115/tidal-app"),
             BitPerfectApp("Namida", "com.msob7y.namida", website = "https://github.com/namidaco/namida"),
             BitPerfectApp("ArchiveTune", "moe.rukamori.archivetune", website = "https://github.com/rukamori/ArchiveTune"),
+            BitPerfectApp("Resonāda", "com.audiophile.player", website = "https://gitlab.com/resonada/resonada"),
         )
 
         /** Name of the system method that turns on bit-perfect mode. */
