@@ -101,7 +101,7 @@ class BitPerfectAppScanner(private val context: Context) {
             BitPerfectApp("BitChord", "com.music.bitchord", website = "https://github.com/kushagrasinghx/BitChord"),
             BitPerfectApp("SpatialFlow", "com.codetrio.spatialflow", website = "https://spatialflow.vercel.app/"),
             BitPerfectApp("BubbleUPnP DLNA/Chromecast", "com.bubblesoft.android.bubbleupnp"),
-            BitPerfectApp("Music Player", "com.musicplayer.hifi", website = "https://github.com/branches78/Music-Player"),
+            BitPerfectApp("Bit-Perfect Music Player", "com.musicplayer.hifi", website = "https://github.com/branches78/Bit-Perfect-Music-Player"),
             BitPerfectApp("OpenTune", "io.github.yyan115.opentune", website = "https://github.com/yyan115/tidal-app"),
             BitPerfectApp("Namida", "com.msob7y.namida", website = "https://github.com/namidaco/namida"),
             BitPerfectApp("ArchiveTune", "moe.rukamori.archivetune", website = "https://github.com/rukamori/ArchiveTune"),
