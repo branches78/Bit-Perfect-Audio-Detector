@@ -9,6 +9,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,7 +53,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.MutableState
@@ -71,6 +71,7 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.AnnotatedString
@@ -298,9 +299,9 @@ private fun AskManufacturerCard(report: Report) {
 @Composable
 private fun InstalledApps(installed: List<BitPerfectApp>) {
     if (installed.isEmpty()) return
-    Column(Modifier.padding(top = 8.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         installed.forEach { app ->
-            Text("· ${app.name}", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+            Text(app.name, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
         }
     }
 }
@@ -323,10 +324,20 @@ private fun SuggestedApps(installed: List<BitPerfectApp>) {
     // folded again the next time the card opens.
     var showOthers by remember { mutableStateOf(false) }
     val arrowRotation by animateFloatAsState(if (showOthers) 180f else 0f, label = "othersArrow")
-    TextButton(
-        onClick = { showOthers = !showOthers },
-        modifier = Modifier.padding(top = 4.dp),
-        contentPadding = PaddingValues(horizontal = 0.dp, vertical = 8.dp),
+    // A plain clickable row instead of a TextButton: no ripple or highlight when it's tapped.
+    // Centered, like the installed apps above it.
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                role = Role.Button,
+            ) { showOthers = !showOthers }
+            .padding(vertical = 12.dp),
     ) {
         Text(
             if (showOthers) {
@@ -334,15 +345,22 @@ private fun SuggestedApps(installed: List<BitPerfectApp>) {
             } else {
                 pluralStringResource(R.plurals.bp_apps_show, others.size, others.size)
             },
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
         )
         Icon(
             Icons.Filled.KeyboardArrowDown,
             contentDescription = null,
-            modifier = Modifier.padding(start = 4.dp).rotate(arrowRotation),
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(start = 4.dp).size(18.dp).rotate(arrowRotation),
         )
     }
     AnimatedVisibility(showOthers) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Each row of chips centered, like the button and the installed apps.
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        ) {
             others.forEach { app ->
                 AssistChip(
                     onClick = { app.website?.let { openUrl(context, it) } ?: openPlayStore(context, app.packageName) },
