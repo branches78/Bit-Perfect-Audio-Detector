@@ -15,7 +15,11 @@
     <string name="h_bp_apps_none">कोई नहीं</string>
     <string name="bp_apps_intro">आपके फ़ोन में इंस्टॉल ये ऐप्स Android का नेटिव bit-perfect मोड इस्तेमाल करते हैं:</string>
     <string name="bp_apps_none">कोई भी इंस्टॉल ऐप Android के नेटिव bit-perfect मोड को सपोर्ट नहीं करता, लेकिन आप ये ऐप्स देख सकते हैं:</string>
-    <string name="bp_apps_others">Play Store पर उपलब्ध अन्य संगत ऐप्स:</string>
+    <plurals name="bp_apps_show">
+        <item quantity="one">%d संगत ऐप देखें</item>
+        <item quantity="other">%d संगत ऐप्स देखें</item>
+    </plurals>
+    <string name="bp_apps_hide">ऐप्स छिपाएँ</string>
     <string name="button_cancel">रद्द करें</string>
     <string name="button_send">भेजें</string>
     <string name="details_title">रिपोर्ट का डेटा</string>

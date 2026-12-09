@@ -15,7 +15,11 @@
     <string name="h_bp_apps_none">Yok</string>
     <string name="bp_apps_intro">Telefonunuzda yüklü olan bu uygulamalar Android\'in yerel bit-perfect modunu kullanır:</string>
     <string name="bp_apps_none">Yüklü hiçbir uygulama Android\'in yerel bit-perfect modunu desteklemiyor, ancak şunlara göz atabilirsiniz:</string>
-    <string name="bp_apps_others">Play Store\'da bulunan diğer uyumlu uygulamalar:</string>
+    <plurals name="bp_apps_show">
+        <item quantity="one">%d uyumlu uygulamayı göster</item>
+        <item quantity="other">%d uyumlu uygulamayı göster</item>
+    </plurals>
+    <string name="bp_apps_hide">Uygulamaları gizle</string>
     <string name="button_cancel">İptal</string>
     <string name="button_send">Gönder</string>
     <string name="details_title">Rapor verileri</string>

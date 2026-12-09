@@ -14,7 +14,10 @@
     <string name="h_bp_apps_none">없음</string>
     <string name="bp_apps_intro">휴대폰에 설치된 다음 앱은 Android 기본 bit-perfect 모드를 사용합니다:</string>
     <string name="bp_apps_none">Android 기본 bit-perfect 모드를 지원하는 설치된 앱이 없지만, 다음 앱을 확인해 보세요:</string>
-    <string name="bp_apps_others">Play 스토어에서 받을 수 있는 기타 호환 앱:</string>
+    <plurals name="bp_apps_show">
+        <item quantity="other">호환 앱 %d개 보기</item>
+    </plurals>
+    <string name="bp_apps_hide">앱 숨기기</string>
     <string name="button_cancel">취소</string>
     <string name="button_send">보내기</string>
     <string name="details_title">보고서 데이터</string>

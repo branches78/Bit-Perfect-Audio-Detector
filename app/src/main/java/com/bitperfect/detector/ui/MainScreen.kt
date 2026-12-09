@@ -13,6 +13,8 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -36,6 +38,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -49,6 +52,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.MutableState
@@ -66,6 +70,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.AnnotatedString
@@ -302,8 +307,10 @@ private fun InstalledApps(installed: List<BitPerfectApp>) {
 
 /**
  * Known compatible apps (BitPerfectAppScanner.SUGGESTED_APPS) that aren't installed, linked to the Play Store
- * (or to their website when they aren't on it).
+ * (or to their website when they aren't on it). The list keeps growing, so it stays folded behind a
+ * button and unfolds as chips that wrap into rows, which keeps the expanded card short.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SuggestedApps(installed: List<BitPerfectApp>) {
     val context = LocalContext.current
@@ -312,25 +319,37 @@ private fun SuggestedApps(installed: List<BitPerfectApp>) {
     val others = BitPerfectAppScanner.SUGGESTED_APPS.filter { it.packageName !in installedPackages }
         .sortedBy { it.name.lowercase() }
     if (others.isEmpty()) return
-    // With no apps installed, the card's text already introduces this list.
-    if (installed.isNotEmpty()) {
+    // Plain remember: the card's body leaves the composition when it collapses, so the list is
+    // folded again the next time the card opens.
+    var showOthers by remember { mutableStateOf(false) }
+    val arrowRotation by animateFloatAsState(if (showOthers) 180f else 0f, label = "othersArrow")
+    TextButton(
+        onClick = { showOthers = !showOthers },
+        modifier = Modifier.padding(top = 4.dp),
+        contentPadding = PaddingValues(horizontal = 0.dp, vertical = 8.dp),
+    ) {
         Text(
-            stringResource(R.string.bp_apps_others),
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(top = 10.dp),
+            if (showOthers) {
+                stringResource(R.string.bp_apps_hide)
+            } else {
+                pluralStringResource(R.plurals.bp_apps_show, others.size, others.size)
+            },
+        )
+        Icon(
+            Icons.Filled.KeyboardArrowDown,
+            contentDescription = null,
+            modifier = Modifier.padding(start = 4.dp).rotate(arrowRotation),
         )
     }
-    others.forEach { app ->
-        Text(
-            "· ${app.name}",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.primary,
-            textDecoration = TextDecoration.Underline,
-            modifier = Modifier
-                .padding(top = 4.dp)
-                .clickable { app.website?.let { openUrl(context, it) } ?: openPlayStore(context, app.packageName) }
-                .padding(vertical = 4.dp),
-        )
+    AnimatedVisibility(showOthers) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            others.forEach { app ->
+                AssistChip(
+                    onClick = { app.website?.let { openUrl(context, it) } ?: openPlayStore(context, app.packageName) },
+                    label = { Text(app.name) },
+                )
+            }
+        }
     }
 }
 

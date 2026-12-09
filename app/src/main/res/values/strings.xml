@@ -16,7 +16,11 @@
     <string name="h_bp_apps_none">None</string>
     <string name="bp_apps_intro">These apps installed on your phone use Android\'s native bit-perfect mode:</string>
     <string name="bp_apps_none">No installed app supports Android\'s native bit-perfect mode, but you can check out the following:</string>
-    <string name="bp_apps_others">Other compatible apps available on the Play Store:</string>
+    <plurals name="bp_apps_show">
+        <item quantity="one">Show %d compatible app</item>
+        <item quantity="other">Show %d compatible apps</item>
+    </plurals>
+    <string name="bp_apps_hide">Hide apps</string>
     <string name="button_cancel">Cancel</string>
     <string name="button_send">Send</string>
     <string name="details_title">Report data</string>

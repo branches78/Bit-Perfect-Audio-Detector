@@ -16,7 +16,12 @@
     <string name="h_bp_apps_none">Nenhuma</string>
     <string name="bp_apps_intro">Estas apps instaladas no seu telemóvel usam o modo bit-perfect nativo do Android:</string>
     <string name="bp_apps_none">Nenhuma app instalada suporta o modo bit-perfect nativo do Android, mas pode dar uma vista de olhos a estas:</string>
-    <string name="bp_apps_others">Outras apps compatíveis disponíveis na Play Store:</string>
+    <plurals name="bp_apps_show">
+        <item quantity="one">Ver %d app compatível</item>
+        <item quantity="many">Ver %d apps compatíveis</item>
+        <item quantity="other">Ver %d apps compatíveis</item>
+    </plurals>
+    <string name="bp_apps_hide">Ocultar apps</string>
     <string name="button_cancel">Cancelar</string>
     <string name="button_send">Enviar</string>
     <string name="details_title">Dados do relatório</string>

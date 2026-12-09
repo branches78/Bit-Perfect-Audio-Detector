@@ -14,7 +14,10 @@
     <string name="h_bp_apps_none">なし</string>
     <string name="bp_apps_intro">お使いのスマートフォンにインストールされている次のアプリは、Androidネイティブのbit-perfectモードを使用します：</string>
     <string name="bp_apps_none">Androidネイティブのbit-perfectモードに対応したアプリはインストールされていませんが、次のアプリをお試しください：</string>
-    <string name="bp_apps_others">Playストアで入手できるその他の対応アプリ：</string>
+    <plurals name="bp_apps_show">
+        <item quantity="other">対応アプリを%d個表示</item>
+    </plurals>
+    <string name="bp_apps_hide">アプリを非表示</string>
     <string name="button_cancel">キャンセル</string>
     <string name="button_send">送信</string>
     <string name="details_title">レポートの内容</string>
