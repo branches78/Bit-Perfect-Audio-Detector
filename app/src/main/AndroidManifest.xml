@@ -54,6 +54,13 @@
         <package android:name="com.msob7y.namida" />
         <package android:name="moe.rukamori.archivetune" />
         <package android:name="com.audiophile.player" />
+        <package android:name="com.curvio.hifinis" />
+        <package android:name="com.idection.audio" />
+        <package android:name="com.serpitt.pittplayer" />
+        <package android:name="com.altsyslab.soniqen" />
+        <package android:name="com.squlia.app.squlia" />
+        <package android:name="com.unitapp.unitplayer" />
+        <package android:name="com.nexraven.xoris_player.prod" />
     </queries>
 
     <application

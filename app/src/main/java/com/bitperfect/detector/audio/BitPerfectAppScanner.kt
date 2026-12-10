@@ -106,6 +106,13 @@ class BitPerfectAppScanner(private val context: Context) {
             BitPerfectApp("Namida", "com.msob7y.namida", website = "https://github.com/namidaco/namida"),
             BitPerfectApp("ArchiveTune", "moe.rukamori.archivetune", website = "https://github.com/rukamori/ArchiveTune"),
             BitPerfectApp("Resonāda", "com.audiophile.player", website = "https://gitlab.com/resonada/resonada"),
+            BitPerfectApp("Hifinis: Hi-Res Music Player", "com.curvio.hifinis"),
+            BitPerfectApp("IDection Audio", "com.idection.audio"),
+            BitPerfectApp("PittPlayer: Hi-Fi Music Player", "com.serpitt.pittplayer"),
+            BitPerfectApp("Soniqen: Hi-Res Music Player", "com.altsyslab.soniqen"),
+            BitPerfectApp("SQULIA Music Player", "com.squlia.app.squlia"),
+            BitPerfectApp("UnitPlayer - Video & Music", "com.unitapp.unitplayer"),
+            BitPerfectApp("Xoris Player: FLAC & MP3 Audio", "com.nexraven.xoris_player.prod"),
         )
 
         /** Name of the system method that turns on bit-perfect mode. */
