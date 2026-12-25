@@ -113,6 +113,7 @@ class BitPerfectAppScanner(private val context: Context) {
             BitPerfectApp("SQULIA Music Player", "com.squlia.app.squlia"),
             BitPerfectApp("UnitPlayer - Video & Music", "com.unitapp.unitplayer"),
             BitPerfectApp("Xoris Player: FLAC & MP3 Audio", "com.nexraven.xoris_player.prod"),
+            BitPerfectApp("Bitperfect Player", "com.bitperfect.player"),
         )
 
         /** Name of the system method that turns on bit-perfect mode. */
