@@ -430,6 +430,8 @@ private fun DeviceHeader(onRefresh: () -> Unit, scanning: Boolean) {
                 textAlign = TextAlign.Center,
             )
         }
+        // Debug build only (nothing in the release): mirrors the refresh button on the other side.
+        LanguageButton(Modifier.align(Alignment.TopStart).offset(x = (-12).dp, y = (-10).dp))
         IconButton(
             onClick = onRefresh,
             enabled = !scanning,
