@@ -114,6 +114,7 @@ class BitPerfectAppScanner(private val context: Context) {
             BitPerfectApp("UnitPlayer - Video & Music", "com.unitapp.unitplayer"),
             BitPerfectApp("Xoris Player: FLAC & MP3 Audio", "com.nexraven.xoris_player.prod"),
             BitPerfectApp("Bitperfect Player", "com.bitperfect.player"),
+            BitPerfectApp("MeeTube", "io.yash.meetube", website = "https://github.com/yashoncode/meetube"),
         )
 
         /** Name of the system method that turns on bit-perfect mode. */

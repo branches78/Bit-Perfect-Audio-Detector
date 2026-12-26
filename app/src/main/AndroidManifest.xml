@@ -62,6 +62,7 @@
         <package android:name="com.unitapp.unitplayer" />
         <package android:name="com.nexraven.xoris_player.prod" />
         <package android:name="com.bitperfect.player" />
+        <package android:name="io.yash.meetube" />
     </queries>
 
     <application
