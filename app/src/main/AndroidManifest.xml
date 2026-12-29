@@ -63,6 +63,7 @@
         <package android:name="com.nexraven.xoris_player.prod" />
         <package android:name="com.bitperfect.player" />
         <package android:name="io.yash.meetube" />
+        <package android:name="com.losslessradio.app" />
     </queries>
 
     <application
