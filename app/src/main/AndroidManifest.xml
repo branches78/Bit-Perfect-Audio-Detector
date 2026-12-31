@@ -64,6 +64,7 @@
         <package android:name="com.bitperfect.player" />
         <package android:name="io.yash.meetube" />
         <package android:name="com.losslessradio.app" />
+        <package android:name="com.bughaxx.mupple" />
     </queries>
 
     <application
